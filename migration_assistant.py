@@ -161,7 +161,7 @@ class Collector:
         resources['dashboards'] = [x for x in cms or [] if x.get('metadata', {}).get('labels', {}).get('grafana_dashboard')] if cms is not None else None
         releases = None
         try:
-            releases = json.loads(run(['helm', '--kube-context', self.context, 'list', '-n', self.args.namespace, '-a', '-o', 'json']))
+            releases = json.loads(run(['helm', '--kube-context', self.context, 'list', '-n', self.args.namespace, '-o', 'json']))
         except (Failure, ValueError) as e:
             self.errors.append({'collection': 'helm', 'error': str(e)})
         if releases is not None:
